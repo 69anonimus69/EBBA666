@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Эва и Аля на стиле!</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Arial Black', sans-serif; }
+        
+        .world {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background: #87CEEB;
+            position: relative;
+        }
+
+        /* СОЛНЦЕ И ОБЛАКА */
+        .sun { position: absolute; top: 20px; right: 40px; width: 100px; height: 100px; background: #ffeb3b; border-radius: 50%; box-shadow: 0 0 50px #fbc02d; }
+        .cloud { position: absolute; background: white; border-radius: 50px; width: 140px; height: 45px; opacity: 0.9; animation: moveClouds 20s infinite linear; }
+        @keyframes moveClouds { from { left: -200px; } to { left: 100%; } }
+
+        /* ДОРОГА */
+        .road { position: absolute; bottom: 0; width: 100%; height: 25%; background: #333; border-top: 15px solid #228b22; }
+        .line { position: absolute; top: 50%; width: 100%; height: 8px; background: repeating-linear-gradient(90deg, #fff, #fff 60px, transparent 60px, transparent 120px); animation: moveRoad 0.4s infinite linear; }
+        @keyframes moveRoad { from { background-position: 0; } to { background-position: -120px; } }
+
+        /* ИНТЕРАКТИВНОЕ СЕРДЦЕ */
+        .heart-wrapper {
+            position: absolute; top: 10%; left: 50%; transform: translateX(-50%);
+            z-index: 100; cursor: pointer;
+        }
+        .heart {
+            background-color: #ff1744; height: 130px; width: 130px; transform: rotate(-45deg);
+            position: relative; animation: pulse 1s infinite; transition: 0.5s;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .heart:before, .heart:after { content: ""; background-color: #ff1744; border-radius: 50%; height: 130px; width: 130px; position: absolute; }
+        .heart:before { top: -65px; left: 0; }
+        .heart:after { left: 65px; top: 0; }
+
+        .heart-label { position: absolute; transform: rotate(45deg); color: white; text-align: center; font-size: 16px; z-index: 2; width: 100%; font-weight: bold; }
+        .secret-text { 
+            position: absolute; transform: rotate(45deg); color: #fff; text-align: center; 
+            font-size: 0; transition: 0.5s; z-index: 3; font-weight: bold; width: 220px; text-shadow: 2px 2px #000;
+        }
+
+        .open .heart { transform: rotate(-45deg) scale(2.2); animation: none; }
+        .open .secret-text { font-size: 16px; }
+        .open .heart-label { display: none; }
+
+        /* МАШИНА */
+        .car-container { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); z-index: 50; }
+        .car-body { width: 550px; height: 120px; background: #ff1744; border-radius: 30px 120px 20px 20px; position: relative; border-bottom: 12px solid #b71c1c; }
+        .wheel { position: absolute; width: 90px; height: 90px; background: #111; border: 10px solid #444; border-radius: 50%; bottom: -45px; animation: spin 0.2s infinite linear; }
+        @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+        /* КОШКИ (ВИДНО ТЕЛО И ДЕТАЛИ) */
+        .cats-sitting { position: absolute; top: -160px; left: 70px; display: flex; gap: 80px; }
+        .cat-unit { display: flex; flex-direction: column; align-items: center; position: relative; }
+        .name { color: #fff; font-size: 32px; margin-bottom: 15px; text-shadow: 3px 3px #000; }
+        
+        .cat { width: 140px; height: 180px; position: relative; }
+        .c-body { width: 120px; height: 100px; border-radius: 50% 50% 20% 20%; position: absolute; bottom: 0; left: 10px; }
+        .c-head { width: 110px; height: 95px; border-radius: 50%; position: absolute; top: 0; left: 15px; z-index: 5; }
+        .c-ear { width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; position: absolute; top: -20px; }
+        
+        /* УСИКИ */
+        .mustache { position: absolute; width: 40px; height: 2px; background: #eee; top: 60px; z-index: 6; }
+        .m-left { left: -25px; transform: rotate(-10deg); box-shadow: 0 10px 0 #eee, 0 -10px 0 #eee; }
+        .m-right { right: -25px; transform: rotate(10deg); box-shadow: 0 10px 0 #eee, 0 -10px 0 #eee; }
+
+        .c-eye { width: 18px; height: 22px; background: #000; border-radius: 50%; position: absolute; top: 30px; box-shadow: inset -4px -4px white; }
+        .c-nose { width: 14px; height: 10px; background: #ff80ab; border-radius: 50%; position: absolute; top: 55px; left: 48px; z-index: 10; }
+        .c-tail { width: 80px; height: 20px; border-radius: 20px; position: absolute; bottom: 20px; left: -45px; transform: rotate(-40deg); z-index: -1; }
+
+        /* Эва (Серая) */
+        .eva .c-body, .eva .c-head, .eva .c-tail, .eva .c-ear-color { background: #95a5a6; }
+        .eva .c-ear { border-bottom: 40px solid #95a5a6; }
+        .eva .c-ear-l { left: 15px; } .eva .c-ear-r { right: 15px; }
+
+        /* Аля (Черная) */
+        .alya .c-body, .alya .c-head, .alya .c-tail, .alya .c-ear-color { background: #2c3e50; }
+        .alya .c-ear { border-bottom: 40px solid #2c3e50; }
+        .alya .c-ear-l { left: 15px; } .alya .c-ear-r { right: 15px; }
+
+        @keyframes pulse { 0%, 100% { transform: rotate(-45deg) scale(1); } 50% { transform: rotate(-45deg) scale(1.05); } }
+        @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="world" id="mainDiv">
+    <div class="sun"></div>
+    <div class="cloud" style="top:40px; left: 15%; animation-duration: 18s;"></div>
+    <div class="cloud" style="top:120px; right: 10%; animation-duration: 22s; animation-delay: -5s;"></div>
+
+    <!-- Сердце -->
+    <div class="heart-wrapper" onclick="document.getElementById('mainDiv').classList.toggle('open')">
+        <div class="heart">
+            <div class="heart-label">ЖМИ СЮДА!</div>
+            <div class="secret-text">Эва и Аля —<br>самые крутые кошки в мире!<br>ЕДЕМ БЛЯДОВАТЬ! 🐱🏎️</div>
+        </div>
+    </div>
+
+    <!-- Машина и кошки -->
+    <div class="car-container">
+        <div class="cats-sitting">
+            <!-- Эва -->
+            <div class="cat-unit">
+                <div class="name">ЭВА</div>
+                <div class="cat eva">
+                    <div class="c-tail"></div>
+                    <div class="c-body"></div>
+                    <div class="c-head">
+                        <div class="c-ear c-ear-l"></div><div class="c-ear c-ear-r"></div>
+                        <div class="mustache m-left"></div><div class="mustache m-right"></div>
+                        <div class="c-eye" style="left:25px;"></div><div class="c-eye" style="right:25px;"></div>
+                        <div class="c-nose"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Аля -->
+            <div class="cat-unit">
+                <div class="name">АЛЯ</div>
+                <div class="cat alya">
+                    <div class="c-tail"></div>
+                    <div class="c-body"></div>
+                    <div class="c-head">
+                        <div class="c-ear c-ear-l"></div><div class="c-ear c-ear-r"></div>
+                        <div class="mustache m-left"></div><div class="mustache m-right"></div>
+                        <div class="c-eye" style="left:25px;"></div><div class="c-eye" style="right:25px;"></div>
+                        <div class="c-nose"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="car-body">
+            <div class="wheel" style="left:70px;"></div>
+            <div class="wheel" style="right:100px;"></div>
+        </div>
+    </div>
+
+    <div class="road">
+        <div class="line"></div>
+    </div>
+</div>
+
+</body>
+</html>
